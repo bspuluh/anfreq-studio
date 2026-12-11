@@ -12,12 +12,25 @@ aplikasi berjendela sendiri. Tampilannya tetap tampilan Gradio yang sama.
 ## Unduh versi Windows
 
 1. Login ke GitHub, buka tab **Actions** di repository ini.
-2. Klik run **Build aplikasi Windows** terbaru yang berstatus hijau.
+2. Klik run **Build aplikasi Windows & Mac** terbaru yang berstatus hijau.
 3. Di bagian **Artifacts**, unduh **AnFreqStudio-windows** (.zip).
 4. Ekstrak, buka folder hasil ekstrak, klik dua kali `AnFreqStudio.exe`.
    File `.exe` harus tetap berada di folder yang sama dengan folder `_internal`.
 
 Pembukaan pertama bisa memakan waktu sekitar 30-60 detik; berikutnya sekitar 10 detik.
+
+## Unduh versi Mac (chip Apple M1 ke atas)
+
+1. Login ke GitHub, buka tab **Actions**, lalu klik run **Build aplikasi Windows & Mac** terbaru yang hijau.
+2. Di bagian **Artifacts**, unduh **AnFreqStudio-mac**. Hasilnya `AnFreqStudio-mac.zip` di folder Downloads.
+3. Klik dua kali zip itu sampai muncul `AnFreqStudio-mac.zip` (zip di dalam zip), lalu klik dua kali lagi.
+   Akan muncul **AnFreqStudio.app**. Seret ke folder **Applications**.
+4. Aplikasi belum ditandatangani Apple, jadi jalankan perintah ini sekali di Terminal:
+
+   ```bash
+   xattr -cr /Applications/AnFreqStudio.app
+   ```
+5. Buka AnFreqStudio dari Launchpad atau folder Applications.
 
 ## Menjalankan dari kode (Mac/Windows/Linux)
 

@@ -2,6 +2,8 @@
 # Resep PyInstaller untuk AnFreq Studio.
 # Gradio membaca file data (HTML/JS/CSS) dan kode sumber .py miliknya sendiri saat
 # berjalan, jadi paket-paket di bawah harus ikut disalin utuh.
+import sys
+
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 PAKET_DATA = ["gradio", "gradio_client", "safehttpx", "groovy", "webview"]
@@ -39,3 +41,12 @@ exe = EXE(
     console=False,
 )
 coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="AnFreqStudio")
+
+# Di Mac, folder hasil dibungkus lagi menjadi AnFreqStudio.app
+if sys.platform == "darwin":
+    app = BUNDLE(
+        coll,
+        name="AnFreqStudio.app",
+        bundle_identifier="id.anfreq.studio",
+        info_plist={"NSHighResolutionCapable": True},
+    )
