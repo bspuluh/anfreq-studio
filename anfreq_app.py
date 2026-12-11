@@ -1,19 +1,20 @@
-"""
-AnFreq Studio - aplikasi desktop.
-
-Menjalankan aplikasi Gradio AnFreq (lihat analisis.py) sebagai server lokal
-yang hanya bisa diakses dari komputer ini (127.0.0.1), lalu menampilkannya di
-jendela aplikasi sendiri memakai pywebview. Tidak ada link publik (share=False).
-Kalau jendela aplikasi gagal dibuka, tampilan dibuka di browser sebagai cadangan.
-"""
-
 import os
 import socket
 import sys
+import tempfile
 import time
 import webbrowser
 
-# Jangan kirim data pemakaian ke server Gradio
+# Aplikasi Windows tanpa konsol tidak punya stdout/stderr (nilainya None),
+# padahal server Gradio (uvicorn) memakainya saat menyala. Arahkan ke file log.
+if sys.stdout is None or sys.stderr is None:
+    _log = open(os.path.join(tempfile.gettempdir(), "AnFreqStudio.log"),
+                "w", encoding="utf-8", buffering=1)
+    if sys.stdout is None:
+        sys.stdout = _log
+    if sys.stderr is None:
+        sys.stderr = _log
+
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 
 from analisis import demo, custom_css, THEME  # noqa: E402
@@ -37,7 +38,6 @@ def main():
         theme=THEME,
         css=custom_css,
     )
-    # Tema terang dikunci: CSS AnFreq (kotak petunjuk, footer) dirancang untuk tema terang
     url = f"http://127.0.0.1:{port}/?__theme=light"
 
     try:
@@ -46,7 +46,7 @@ def main():
         webview.create_window("AnFreq Studio", url, width=1320, height=880,
                               min_size=(900, 600))
         webview.start()
-    except Exception as e:  # cadangan: buka di browser
+    except Exception as e:  
         print(f"Jendela aplikasi gagal dibuka ({e}); membuka di browser: {url}", file=sys.stderr)
         webbrowser.open(url)
         try:
