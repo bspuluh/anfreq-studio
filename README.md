@@ -9,28 +9,42 @@ aplikasi berjendela sendiri. Tampilannya tetap tampilan Gradio yang sama.
   tanpa link publik) dan menampilkannya di jendela aplikasi (pywebview).
 - `AnFreqStudio.spec`: resep PyInstaller untuk membuat aplikasinya.
 
-## Unduh versi Windows
+## Unduh aplikasi
 
-1. Login ke GitHub, buka tab **Actions** di repository ini.
-2. Klik run **Build aplikasi Windows & Mac** terbaru yang berstatus hijau.
-3. Di bagian **Artifacts**, unduh **AnFreqStudio-windows** (.zip).
-4. Ekstrak, buka folder hasil ekstrak, klik dua kali `AnFreqStudio.exe`.
-   File `.exe` harus tetap berada di folder yang sama dengan folder `_internal`.
+Buka halaman **[Releases](../../releases/latest)** (sidebar kanan halaman depan repo).
+Tidak perlu login GitHub.
+
+### Windows
+
+1. Unduh **AnFreqStudio-windows.zip**.
+2. Klik kanan → **Extract All**, lalu buka folder `AnFreqStudio` hasil ekstrak.
+3. Klik dua kali `AnFreqStudio.exe`. File `.exe` harus tetap satu folder dengan folder `_internal`.
+4. Jika muncul "Windows protected your PC", klik **More info → Run anyway**.
 
 Pembukaan pertama bisa memakan waktu sekitar 30-60 detik; berikutnya sekitar 10 detik.
+Jika aplikasi gagal terbuka, isi error ada di file `%TEMP%\AnFreqStudio.log`.
 
-## Unduh versi Mac (chip Apple M1 ke atas)
+### Mac (chip Apple M1 ke atas)
 
-1. Login ke GitHub, buka tab **Actions**, lalu klik run **Build aplikasi Windows & Mac** terbaru yang hijau.
-2. Di bagian **Artifacts**, unduh **AnFreqStudio-mac**. Hasilnya `AnFreqStudio-mac.zip` di folder Downloads.
-3. Klik dua kali zip itu sampai muncul `AnFreqStudio-mac.zip` (zip di dalam zip), lalu klik dua kali lagi.
-   Akan muncul **AnFreqStudio.app**. Seret ke folder **Applications**.
-4. Aplikasi belum ditandatangani Apple, jadi jalankan perintah ini sekali di Terminal:
+1. Unduh **AnFreqStudio-mac.zip**, lalu klik dua kali sampai muncul **AnFreqStudio.app**.
+2. Seret **AnFreqStudio.app** ke folder **Applications**.
+3. Aplikasi belum ditandatangani Apple, jadi jalankan perintah ini sekali di Terminal:
 
    ```bash
    xattr -cr /Applications/AnFreqStudio.app
    ```
-5. Buka AnFreqStudio dari Launchpad atau folder Applications.
+4. Buka AnFreqStudio dari Launchpad atau folder Applications.
+
+### Merilis versi baru (untuk pengelola repo)
+
+Setiap push ke `main` hanya membuat build uji di tab Actions. Untuk merilis:
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+Workflow akan membuat Release dengan nama tag tersebut dan melampirkan kedua zip aplikasi.
 
 ## Menjalankan dari kode (Mac/Windows/Linux)
 

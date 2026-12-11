@@ -3,6 +3,7 @@ name: Build aplikasi Windows & Mac
 on:
   push:
     branches: [main]
+    tags: ["v*"]          # tag versi (mis. v1.0.0) juga membuat GitHub Release
   workflow_dispatch:
 
 jobs:
@@ -28,6 +29,18 @@ jobs:
         with:
           name: AnFreqStudio-windows
           path: dist/AnFreqStudio/
+
+      # Hanya untuk tag versi: kemas folder aplikasi jadi satu zip untuk Release
+      - name: Kemas zip untuk Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: 7z a -tzip AnFreqStudio-windows.zip ./dist/AnFreqStudio
+
+      - name: Unggah zip untuk Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: AnFreqStudio-windows.zip
 
   build-mac:
     runs-on: macos-latest   # Mac chip Apple (M1 ke atas)
@@ -55,3 +68,31 @@ jobs:
         with:
           name: AnFreqStudio-mac
           path: AnFreqStudio-mac.zip
+
+  # Berjalan hanya untuk tag versi, setelah build Windows dan Mac berhasil:
+  # membuat GitHub Release (jika belum ada) dan melampirkan kedua zip aplikasi.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-windows, build-mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-windows
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: AnFreqStudio-mac
+
+      - name: Buat Release dan lampirkan file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          ls -la
+          gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$REPO" --title "AnFreq Studio $TAG" --generate-notes
+          gh release upload "$TAG" AnFreqStudio-windows.zip AnFreqStudio-mac.zip --repo "$REPO" --clobber
